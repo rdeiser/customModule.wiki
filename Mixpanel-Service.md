@@ -4,7 +4,7 @@ Centralized service for Mixpanel tracking in the Primo NDE custom module.
 
 ## File Location
 
-`src/app/services/mixpanel.service.ts`
+[src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/main/src/app/services/mixpanel.service.ts)
 
 ## Overview
 
@@ -12,7 +12,6 @@ The `MixpanelService` provides:
 - Single initialization of mixpanel-browser
 - Super properties registration
 - Automatic event enrichment
-- Fallback to `window.mixpanel` when loaded via GTM
 
 ## API
 
@@ -20,25 +19,13 @@ The `MixpanelService` provides:
 
 Initialize Mixpanel once. Safe to call multiple times.
 
-```ts
-mixpanelService.init('YOUR_PROJECT_TOKEN');
-```
-
 Options:
 - `debug: false` in production
 - `autocapture: false` to avoid duplicate events
 
-### track(eventName: string, properties: Record<string, any> = {})
 
-Track an event with automatic enrichment.
 
-```ts
-mixpanelService.track('Library Alert Displayed', {
-  alert_type: 'informational'
-});
-```
-
-Enriched properties automatically added:
+## Enriching events with Properties:
 - `page`
 - `page_url`
 - `referrer`
@@ -66,8 +53,7 @@ export class MixpanelService {
     if (!this.initialized) {
       mixpanel.init(projectToken, { debug: false, autocapture: false });
       mixpanel.register({
-        vid: this.getVid(),
-        library: 'Kansas State',
+        vid: this.getVid()
       });
       this.initialized = true;
     }
@@ -95,9 +81,10 @@ export class MixpanelService {
     return params.get('vid') ?? 'UNKNOWN';
   }
 }
+
 ```
 
-## Usage in Components
+## Usage in Components Example
 
 ```ts
 import { Component } from '@angular/core';
@@ -108,20 +95,9 @@ export class ExampleComponent {
   constructor(private mixpanel: MixpanelService) {}
 
   doAction() {
-    this.mixpanel.track('Example Action', { action: 'clicked' });
+    this.mixpanel.track('Custom Mixpanel Event Name', { event_specific_property: 'property_value' });
   }
 }
-```
-
-## Super Properties
-
-Register once after init:
-
-```ts
-mixpanel.register({
-  library: 'Kansas State',
-  view_id: 'KSTATE_INST'
-});
 ```
 
 ## Testing
@@ -136,5 +112,5 @@ Check browser console for Mixpanel debug output and Mixpanel Live View for event
 
 ## See Also
 
-- [Installation Guide](Installation.md)
-- [Tracking Guide](Tracking-Guide.md)
+- [Installation Guide](https://github.com/rdeiser/customModule/wiki/Installation)
+- [Tracking Guide](https://github.com/rdeiser/customModule/wiki/Anuglar-Component-Tracking.md)

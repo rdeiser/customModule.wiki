@@ -18,30 +18,30 @@ Ex Libris provides out-of-the-box Mixpanel events for the NDE UI covering search
    - What stays invisible: local customizations, third-party widgets, custom panels
 
 2. **Two-Layer Tracking Architecture**
-   - mixpanel-browser in Angular custom module
    - Mixpanel via Google Tag Manager
+   - mixpanel-browser in Angular custom module
 
 3. **Decision Framework**
-   - When to use mixpanel-browser vs GTM
+   - When to use GTM vs mixpanel-browser
    - Control, app state access, development velocity, governance
 
-4. **Centralized MixpanelService**
+4. **GTM Configuration for Primo NDE**
+   - Enabling GTM to send events to Mixpanel
+   - Triggers and Tags setup
+
+5. **Practical Patterns**
+   - Event naming and property conventions
+   - Super property strategies
+   - Testing in debug mode, consent handling, avoiding duplicate tracking with native Ex Libris events
+
+6. **Centralized MixpanelService**
    - Service initialization and single init pattern
    - Super properties
    - Automatic enrichment: timestamps, time on page, widget state
 
-5. **Kansas State University Libraries Examples**
+7. **Kansas State University Libraries Examples**
    - Library Alerts Panel: display, dismiss, fetch error events
    - LibraryH3LP chat open and toggle tracking with `widget_id` and `action` properties
-
-6. **GTM Configuration for Primo NDE**
-   - Enabling GTM to send events to Mixpanel
-   - Triggers and Tags setup
-
-7. **Practical Patterns**
-   - Event naming and property conventions
-   - Super property strategies
-   - Testing in debug mode, consent handling, avoiding duplicate tracking with native Ex Libris events
 
 8. **Takeaways**
    - Code samples for service initialization and component usage
@@ -61,7 +61,9 @@ Ex Libris provides out-of-the-box Mixpanel events for the NDE UI covering search
 ## Resources
 
 - [Mixpanel GTM Integration Docs](https://docs.mixpanel.com/docs/tracking-methods/integrations/google-tag-manager)
-- Mixpanel Tracking Guide source: `/home/rdeiser/git_environment/Klibraries/customModule/readme-files/mixpanel-tracking-guide.md`
+- [Mixpanel SDKs: Javascript](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript#npm%2Fyarn)
+- [Mixpanel Tracking Guide](https://github.com/rdeiser/customModule/wiki/Tracking-Guide)
+- [CSP (Content Security Policy) Header Configuration](https://knowledge.ag-software.clarivate.com/alma/en-us/Product_Documentation/Administration/Security.html#CSP_Content_Security_Policy_Header_Configuration)
 
 ---
 *Presentation prepared for ELSGU. Content reflects Kansas State University Libraries implementation.*
