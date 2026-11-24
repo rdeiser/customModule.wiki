@@ -21,7 +21,7 @@ Practical examples for configuring GTM to send events to Mixpanel in Primo NDE.
 - Track on: All Pages
 
 ### GTM Tag Image
-[Tag Configuration](https://github.com/rdeiser/customModule/blob/main/src/assets/images/GTM_Tag_Configuration.png?raw=true)
+![alt=Tag Configuration](https://github.com/rdeiser/customModule/blob/main/src/assets/images/GTM_Tag_Configuration.png?raw=true)
 
 ## Triggers
 
