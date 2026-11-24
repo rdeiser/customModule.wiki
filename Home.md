@@ -40,7 +40,6 @@ Ex Libris provides out-of-the-box Mixpanel events for the NDE UI covering search
    - Automatic enrichment: timestamps, time on page, widget state
 
 7. **Kansas State University Libraries Examples**
-   - Library Alerts Panel: display, dismiss, fetch error events
    - LibraryH3LP chat open and toggle tracking with `widget_id` and `action` properties
 
 8. **Takeaways**
