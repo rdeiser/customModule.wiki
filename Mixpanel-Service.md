@@ -113,4 +113,5 @@ Check browser console for Mixpanel debug output and Mixpanel Live View for event
 ## See Also
 
 - [Installation Guide](https://github.com/rdeiser/customModule/wiki/Installation)
-- [Tracking Guide](https://github.com/rdeiser/customModule/wiki/Anuglar-Component-Tracking.md)
+- [Mixpanel Component Tracking](https://github.com/rdeiser/customModule/wiki/Mixpanel-Component-Tracking)
+- [Tracking Guide](https://github.com/rdeiser/customModule/wiki/Anuglar-Component-Tracking)
