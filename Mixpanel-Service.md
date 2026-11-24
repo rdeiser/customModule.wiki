@@ -16,6 +16,16 @@ The `MixpanelService` provides:
 
 ## API
 
+### For Mixpanel JDK Without GTM
+Add your Mixpanel API Token to [src/environments/environments.ts]{https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/environments/environment.ts}
+
+```ts
+export const environment = {
+  production: false,
+  mixpanelToken: 'YOUR_MIXPANEL_TOKEN_DEV'
+};
+```
+
 ### init(projectToken: string)
 
 Initialize Mixpanel once. Safe to call multiple times.
