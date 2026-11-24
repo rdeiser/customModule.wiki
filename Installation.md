@@ -58,7 +58,7 @@ Create centralized service at:
 
 The service provides single initialization, super properties, and automatic event enrichment.
 
-See the reference implementation:
+With GTM installed within NDE environment:
 
 ```ts
 // src/app/services/mixpanel.service.ts
@@ -73,6 +73,43 @@ export class MixpanelService {
   private pageStartTime = Date.now();
 
   constructor(@Inject(DOCUMENT) private document: Document) {}
+
+  init(projectToken: string) {
+    if (!this.initialized) {
+      mixpanel.init(projectToken, { debug: false, autocapture: false });
+      this.initialized = true;
+    }
+  }
+
+  track(eventName: string, properties: Record<string, any> = {}) {
+    const mp = (window as any).mixpanel ?? mixpanel;
+    if (!mp?.track) return;
+
+    mp.track(eventName, enriched);
+  }
+}
+```
+
+Mixpanel Service without GTM:
+
+```ts
+// src/app/services/mixpanel.service.ts
+import { Injectable } from '@angular/core';
+import mixpanel from 'mixpanel-browser';
+import { DOCUMENT } from '@angular/common';
+import { Inject } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class MixpanelService {
+  private initialized = false;
+  private pageStartTime = Date.now();
+
+  constructor(@Inject(DOCUMENT) private document: Document) {
+    const token = environment.mixpanelToken;
+    if (token) {
+      this.init(token);
+    }
+  }
 
   init(projectToken: string) {
     if (!this.initialized) {
