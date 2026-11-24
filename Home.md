@@ -6,8 +6,8 @@ Welcome to the wiki for **Finding the Missing Piece: Custom Mixpanel Tracking fo
 
 Ex Libris provides out-of-the-box Mixpanel events for the NDE UI covering search, facets, full display, and account actions, but many local customizations and third-party integrations remain invisible in Mixpanel. This project demonstrates how piecing together native integration, SDKs, and Google Tag Manager closes those gaps with two complementary tracking layers:
 
-* **mixpanel-browser SDK embedded directly in the Angular custom module** for product/UX events that need app state
 * **Mixpanel JavaScript SDK loaded through GTM** for tracking that does not require Angular app state
+* **mixpanel-browser SDK embedded directly in the Angular custom module** for product/UX events that need app state
 
 ## Presentation Outline
 
