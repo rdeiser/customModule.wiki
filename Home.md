@@ -46,17 +46,6 @@ Ex Libris provides out-of-the-box Mixpanel events for the NDE UI covering search
    - Code samples for service initialization and component usage
    - Pattern for extending Mixpanel in Primo VE NDE
 
-## Wiki Pages
-
-- [Installation Guide](Installation.md)
-- [Google Tag Manager Setup](Google-Tag-Manager.md)
-- [GTM Triggers & Tags Examples](GTM-Triggers-Tags.md)
-- [Tracking Guide](Tracking-Guide.md)
-- [Mixpanel Service Reference](Mixpanel-Service.md)
-- [Examples](Examples.md)
-- [Alma CSP Configuration](Alma-CSP.md)
-- [Mixpanel Template](Mixpanel-Template.md)
-
 ## Resources
 
 - [Mixpanel GTM Integration Docs](https://docs.mixpanel.com/docs/tracking-methods/integrations/google-tag-manager)
