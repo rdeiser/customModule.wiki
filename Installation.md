@@ -92,9 +92,7 @@ export class MixpanelService {
 
 ## 3. Update Alma CSP Header Config
 
-## Steps
-
-*To be completed within Alma Configuration*
+## Within Alma Configuration*
 
 1. Log into Alma
 2. Navigate to Configuration → General → Security → CSP Header Configuration
