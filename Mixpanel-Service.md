@@ -4,8 +4,9 @@ Centralized service for Mixpanel tracking in the Primo NDE custom module.
 
 ## File Location
 
-Mixpanel JDK with GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/main/src/app/services/mixpanel.service.ts)
-Mixpanel JDK without GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/mixpanel_standalone/src/app/services/mixpanel.service.ts)
+### Mixpanel JDK with GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/main/src/app/services/mixpanel.service.ts)
+
+### Mixpanel JDK without GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/mixpanel_standalone/src/app/services/mixpanel.service.ts)
 
 ## Overview
 
@@ -17,7 +18,7 @@ The `MixpanelService` provides:
 ## API
 
 ### For Mixpanel JDK Without GTM
-Add your Mixpanel API Token to [src/environments/environments.ts]{https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/environments/environment.ts}
+Add your Mixpanel API Token to [src/environments/environments.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/environments/environment.ts)
 
 ```ts
 export const environment = {
