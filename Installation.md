@@ -58,7 +58,7 @@ Create centralized service at:
 
 The service provides single initialization, super properties, and automatic event enrichment.
 
-With GTM installed within NDE environment:
+#### With GTM installed within NDE environment:
 
 ```ts
 // src/app/services/mixpanel.service.ts
@@ -90,7 +90,7 @@ export class MixpanelService {
 }
 ```
 
-Mixpanel Service without GTM:
+#### Mixpanel Service without GTM:
 
 ```ts
 // src/app/services/mixpanel.service.ts
