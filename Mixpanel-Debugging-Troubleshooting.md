@@ -143,7 +143,7 @@ If you register after first track, early events miss them. Init once at app star
 
 ## Tools
 
-- **Mixpanel Debugger Chrome Extension** – inspect events in real time
+- **[Mixpanel Debugger Chrome Extension](https://docs.mixpanel.com/docs/tracking-methods/data-inspector)** – inspect events in real time
 - **GTM Preview Mode** – validate tag firing
 - **Browser DevTools** – console and network
 - **Mixpanel Live View** – real-time validation
