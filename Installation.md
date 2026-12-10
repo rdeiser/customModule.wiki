@@ -92,12 +92,15 @@ export class MixpanelService {
 
 #### Mixpanel Service without GTM:
 
+The Mixpanel project token is baked in at build time via [src/app/state/mixpanel-token.generated.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/app/state/mixpanel-token.generated.ts); the service auto-initializes in its constructor, so no GTM setup is required.
+
 ```ts
 // src/app/services/mixpanel.service.ts
 import { Injectable } from '@angular/core';
 import mixpanel from 'mixpanel-browser';
 import { DOCUMENT } from '@angular/common';
 import { Inject } from '@angular/core';
+import { mixpanelProjectToken } from '../state/mixpanel-token.generated';
 
 @Injectable({ providedIn: 'root' })
 export class MixpanelService {
@@ -105,15 +108,13 @@ export class MixpanelService {
   private pageStartTime = Date.now();
 
   constructor(@Inject(DOCUMENT) private document: Document) {
-    const token = environment.mixpanelToken;
-    if (token) {
-      this.init(token);
-    }
+    // Auto-initialize with the token baked in at build time.
+    this.init(mixpanelProjectToken);
   }
 
-  init(projectToken: string) {
-    if (!this.initialized) {
-      mixpanel.init(projectToken, { debug: false, autocapture: false });
+  init(token: string = mixpanelProjectToken) {
+    if (!this.initialized && token) {
+      mixpanel.init(token, { debug: false, autocapture: false });
       this.initialized = true;
     }
   }
@@ -122,7 +123,7 @@ export class MixpanelService {
     const mp = (window as any).mixpanel ?? mixpanel;
     if (!mp?.track) return;
 
-    mp.track(eventName, enriched);
+    mp.track(eventName);
   }
 }
 ```
