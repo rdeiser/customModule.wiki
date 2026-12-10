@@ -4,9 +4,9 @@ Centralized service for Mixpanel tracking in the Primo NDE custom module.
 
 ## File Location
 
-### Mixpanel JDK with GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/main/src/app/services/mixpanel.service.ts)
+Mixpanel JDK with GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/main/src/app/services/mixpanel.service.ts)
 
-### Mixpanel JDK without GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/mixpanel_standalone/src/app/services/mixpanel.service.ts)
+Mixpanel JDK without GTM: [src/app/services/mixpanel.service.ts](https://github.com/rdeiser/customModule/tree/mixpanel_standalone/src/app/services/mixpanel.service.ts)
 
 ## Overview
 
@@ -18,22 +18,22 @@ The `MixpanelService` provides:
 ## API
 
 ### For Mixpanel JDK Without GTM
-Add your Mixpanel API Token to [src/environments/environments.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/environments/environment.ts)
+The Mixpanel project token lives in [src/app/state/mixpanel-token.generated.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/app/state/mixpanel-token.generated.ts) and is baked in at build time. The service no longer reads a token from `src/environments/environment.ts` (that file has been removed) and no GTM setup is required:
 
 ```ts
-export const environment = {
-  production: false,
-  mixpanelToken: 'YOUR_MIXPANEL_TOKEN_DEV'
-};
+export const mixpanelProjectToken = 'YOUR_MIXPANEL_TOKEN';
 ```
 
-### init(projectToken: string)
+`MixpanelService` auto-initializes Mixpanel in its constructor with this token, so simply injecting the service is enough to start tracking.
 
-Initialize Mixpanel once. Safe to call multiple times.
+### init(projectToken?: string)
+
+Initialize Mixpanel once. Safe to call multiple times. The token is optional and defaults to the baked-in `mixpanelProjectToken`.
 
 Options:
 - `debug: false` in production
 - `autocapture: false` to avoid duplicate events
+- `ignore_dnt: true ` to ignore browser tracking rules while testing. set to `false` for production
 
 
 
