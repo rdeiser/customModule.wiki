@@ -94,6 +94,8 @@ export class MixpanelService {
 
 The Mixpanel project token is baked in at build time via [src/app/state/mixpanel-token.generated.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/app/state/mixpanel-token.generated.ts); the service auto-initializes in its constructor, so no GTM setup is required.
 
+The Mixpanel project token is baked in at build time via [src/app/state/mixpanel-token.generated.ts](https://github.com/rdeiser/customModule/blob/mixpanel_standalone/src/app/state/mixpanel-token.generated.ts); the service auto-initializes in its constructor, so no GTM setup is required.
+
 ```ts
 // src/app/services/mixpanel.service.ts
 import { Injectable } from '@angular/core';
